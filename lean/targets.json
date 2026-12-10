@@ -24,6 +24,30 @@
           "value": "十进制拼接保持平方数这一条件，把原平方数的末两位限制为两种可能，且对任意位数都成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The ordinary expansion of zero gives the concatenation 1025, strictly between consecutive squares. Thus the positivity guard omits no source member. All positive single-digit inputs are covered by the quantifier and the remainder gives the two-place suffix convention.",
+        "correspondence": {
+          "conclusion": "The ordinary decimal suffixes zero zero and five six correspond exactly to the disjunction that the remainder upon division by one hundred is zero or fifty-six.",
+          "correspondence": "Unfolding the registered Trureturing definition of membership gives exactly the two existential hypotheses of the frozen Lean target. The quantifier, positivity guard, implication and remainder disjunction agree with the registered theorem.",
+          "definitions": "Use the standard decimal expansion with no leading zeros. The length of the base-ten digit list counts the digits of positive inputs. Prefixing one places it above the original digits and the two suffix positions. Multiplying the original number by one hundred leaves room for the suffix twenty-five.",
+          "hypotheses": "The universally quantified input is positive. The conjunction asserts separately that the original number and the concatenated number are squares of natural numbers.",
+          "reviewer": "site-review-qYAqlpWE6n9OsZ6H9ac_teoWnpe6eYDreIc2VxuoXY0",
+          "scope": "The formal statement covers every member at every digit length. The obligation is the necessary condition from membership to the two permitted endings.",
+          "source_statement": "The name and Comments of A249621 give the membership rule and assert that every member ends in either zero zero or five six. The frozen English statement and the stored Chinese translation express that same rule and assertion."
+        },
+        "dependencies": "Mathlib supplies natural-number decimal digits and arithmetic. The target is self-contained apart from those operations and requires no enumeration of sequence values.",
+        "domains": "The input ranges over positive natural numbers. Natural-number witnesses describe the same perfect squares as integer witnesses because the absolute value of an integer has the same square.",
+        "evidence": {
+          "audit_sha256": "b43e9f6dd0fbdee25c6e6dcf26cddf3fe20f5184a1de052fb17e9d4666e9783f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8ed6802d51b9cf7fa9a23bf3c2471c1c30aefa07d19e350533640b95a0f37ced"
+        },
+        "nonvacuity": "The Example in A249621 gives 81390384100 as the square of 285290 and its concatenation 18139038410025 as the square of 4258995.",
+        "preparer": "site-publication-b8a518dc399bc4d96bb424ff14a4a85d3c39b734",
+        "reviewer": "site-review-qYAqlpWE6n9OsZ6H9ac_teoWnpe6eYDreIc2VxuoXY0",
+        "source_sha256": "c17cd9edc69e6370eb180c56fc7b76ff78a9c32a5f48e24b7a161e82657e91f0",
+        "target_digest": "ab55ea3cb8dd6d13a6bec4736b8e0c6f86867e07ad5ed67733db6e3a18776fe8"
+      },
       "source": {
         "authors": [
           "Chai Wah Wu"
@@ -34,7 +58,7 @@
         "revision": "b8a518dc399bc4d96bb424ff14a4a85d3c39b734",
         "sha256": "c17cd9edc69e6370eb180c56fc7b76ff78a9c32a5f48e24b7a161e82657e91f0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ab55ea3cb8dd6d13a6bec4736b8e0c6f86867e07ad5ed67733db6e3a18776fe8"
     }
   }
