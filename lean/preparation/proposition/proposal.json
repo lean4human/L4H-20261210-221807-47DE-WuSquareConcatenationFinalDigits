@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $x$ be a positive integer and let $d$ be the number of digits in its ordinary decimal expansion.",
+      "id": "positive-domain",
+      "lean_fragment": "∀ x : ℕ, 0 < x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The decimal expansion of $x$ has no leading zeros, so $d$ is the unique positive integer with $10^{d-1}\\le x<10^d$.",
+      "id": "decimal-length",
+      "lean_fragment": "(Nat.digits 10 x).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that both $x$ and $10^{d+2}+100x+25$ are perfect squares.",
+      "id": "original-square",
+      "lean_fragment": "(∃ z : ℕ, x = z ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There are natural numbers $z$ and $y$ with $x=z^2$ and $y^2=10^{d+2}+100x+25$.",
+      "id": "concatenated-square",
+      "lean_fragment": "(∃ y : ℕ,\n        y ^ 2 = 10 ^ ((Nat.digits 10 x).length + 2) + 100 * x + 25)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $x$ ends in $00$ or $56$, equivalently that $x\\bmod 100\\in\\{0,56\\}$.",
+      "id": "terminal-digits",
+      "lean_fragment": "x % 100 = 0 ∨ x % 100 = 56",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b8a518dc399bc4d96bb424ff14a4a85d3c39b734",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement uses natural-number witnesses for both perfect squares and represents the two permitted endings by the remainders zero and fifty-six upon division by one hundred.",
+      "credit": "Chai Wah Wu proposed the conjecture in the Comments of OEIS A249621, an entry dated November 2, 2014. Trureturing records its Lean proof as Theorem 1.2 in Squares Preserved by a Decimal Prefix and Suffix.",
+      "motivation": "Wu asked whether a square that remains a square after prefixing one and appending twenty-five in decimal must end in zero zero or five six, regardless of its length.",
+      "statement": "Let $x$ be a positive integer and let $d$ be the number of digits in its ordinary decimal expansion. Suppose that both $x$ and $10^{d+2}+100x+25$ are perfect squares. The second number is formed by writing $1$ before the digits of $x$ and $25$ after them. Prove that $x$ ends in $00$ or $56$, equivalently that $x\\bmod 100\\in\\{0,56\\}$.",
+      "title": "Wu’s conjecture on the final two digits of OEIS A249621 squares"
+    },
+    "zh": {
+      "contribution": "形式化陈述用自然数平方根分别表达原数和拼接数为完全平方数，再把末两位的限制表达为除以一百所得的余数只能是零或五十六。",
+      "credit": "Chai Wah Wu 在标注日期为二零一四年十一月二日的 OEIS A249621 条目的评论中提出这项猜想。Trureturing 在《十进制前后拼接保持平方数》的定理 1.2 中记录了 Lean 证明。",
+      "motivation": "吴氏猜想问一个平方数在十进制下前添一、后添二十五后仍为平方数时，无论原数有多少位，末两位是否只能是零零或五六。",
+      "statement": "设 $x$ 为正整数，$d$ 是它的通常十进制表示的位数。假设 $x$ 和 $10^{d+2}+100x+25$ 都是完全平方数。第二个数由 $x$ 的十进制表示前添 $1$、后添 $25$ 得到。证明 $x$ 的末两位是 $00$ 或 $56$，即 $x\\bmod 100\\in\\{0,56\\}$。",
+      "title": "OEIS A249621 平方数末两位的吴氏猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-221807-47DE-WuSquareConcatenationFinalDigits",
+  "review_scope": {
+    "boundary_cases": "The ordinary expansion of zero gives the concatenation 1025, strictly between consecutive squares. Thus the positivity guard omits no source member. All positive single-digit inputs are covered by the quantifier and the remainder gives the two-place suffix convention.",
+    "correspondence": {
+      "conclusion": "The ordinary decimal suffixes zero zero and five six correspond exactly to the disjunction that the remainder upon division by one hundred is zero or fifty-six.",
+      "correspondence": "Unfolding the registered Trureturing definition of membership gives exactly the two existential hypotheses of the frozen Lean target. The quantifier, positivity guard, implication and remainder disjunction agree with the registered theorem.",
+      "definitions": "Use the standard decimal expansion with no leading zeros. The length of the base-ten digit list counts the digits of positive inputs. Prefixing one places it above the original digits and the two suffix positions. Multiplying the original number by one hundred leaves room for the suffix twenty-five.",
+      "hypotheses": "The universally quantified input is positive. The conjunction asserts separately that the original number and the concatenated number are squares of natural numbers.",
+      "reviewer": "site-review-qYAqlpWE6n9OsZ6H9ac_teoWnpe6eYDreIc2VxuoXY0",
+      "scope": "The formal statement covers every member at every digit length. The obligation is the necessary condition from membership to the two permitted endings.",
+      "source_statement": "The name and Comments of A249621 give the membership rule and assert that every member ends in either zero zero or five six. The frozen English statement and the stored Chinese translation express that same rule and assertion."
+    },
+    "dependencies": "Mathlib supplies natural-number decimal digits and arithmetic. The target is self-contained apart from those operations and requires no enumeration of sequence values.",
+    "domains": "The input ranges over positive natural numbers. Natural-number witnesses describe the same perfect squares as integer witnesses because the absolute value of an integer has the same square.",
+    "nonvacuity": "The Example in A249621 gives 81390384100 as the square of 285290 and its concatenation 18139038410025 as the square of 4258995.",
+    "preparer": "site-publication-b8a518dc399bc4d96bb424ff14a4a85d3c39b734",
+    "reviewer": "site-review-qYAqlpWE6n9OsZ6H9ac_teoWnpe6eYDreIc2VxuoXY0",
+    "source_sha256": "c17cd9edc69e6370eb180c56fc7b76ff78a9c32a5f48e24b7a161e82657e91f0",
+    "target_digest": "ab55ea3cb8dd6d13a6bec4736b8e0c6f86867e07ad5ed67733db6e3a18776fe8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chai Wah Wu"
+    ],
+    "locator": "A249621, sequence name (%N) and the conjecture in COMMENTS (%C)",
+    "path": "README.md",
+    "prior_credit": "Chai Wah Wu is the author of the OEIS A249621 entry that poses the terminal-digit conjecture. The Trureturing blueprint records the Lean proof as Theorem 1.2.",
+    "revision": "b8a518dc399bc4d96bb424ff14a4a85d3c39b734",
+    "sha256": "c17cd9edc69e6370eb180c56fc7b76ff78a9c32a5f48e24b7a161e82657e91f0"
+  },
+  "source_digest": "c17cd9edc69e6370eb180c56fc7b76ff78a9c32a5f48e24b7a161e82657e91f0",
+  "sources": {
+    "README.md": {
+      "sha256": "c17cd9edc69e6370eb180c56fc7b76ff78a9c32a5f48e24b7a161e82657e91f0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Lemmas\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℕ, 0 < x →\n    ((∃ z : ℕ, x = z ^ 2) ∧\n      (∃ y : ℕ,\n        y ^ 2 = 10 ^ ((Nat.digits 10 x).length + 2) + 100 * x + 25)) →\n    x % 100 = 0 ∨ x % 100 = 56\n",
+    "state": "preparing",
+    "target_digest": "ab55ea3cb8dd6d13a6bec4736b8e0c6f86867e07ad5ed67733db6e3a18776fe8"
+  },
+  "target_id": "proposition"
+}
