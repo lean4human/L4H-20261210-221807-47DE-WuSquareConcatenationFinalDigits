@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-221807-47DE-WuSquareConcatenationFinalDigits",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $x$ be a positive integer and let $d$ be the number of digits in its ordinary decimal expansion. Suppose that both $x$ and $10^{d+2}+100x+25$ are perfect squares. The second number is formed by writing $1$ before the digits of $x$ and $25$ after them. Prove that $x$ ends in $00$ or $56$, equivalently that $x\\bmod 100\\in\\{0,56\\}$.",
+          "title": "Wu’s conjecture on the final two digits of OEIS A249621 squares",
+          "value": "A condition on decimal concatenation forces a two-residue restriction on the original square, uniformly over all digit lengths."
+        },
+        "zh": {
+          "statement": "设 $x$ 为正整数，$d$ 是它的通常十进制表示的位数。假设 $x$ 和 $10^{d+2}+100x+25$ 都是完全平方数。第二个数由 $x$ 的十进制表示前添 $1$、后添 $25$ 得到。证明 $x$ 的末两位是 $00$ 或 $56$，即 $x\\bmod 100\\in\\{0,56\\}$。",
+          "title": "OEIS A249621 平方数末两位的吴氏猜想",
+          "value": "十进制拼接保持平方数这一条件，把原平方数的末两位限制为两种可能，且对任意位数都成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chai Wah Wu"
+        ],
+        "locator": "A249621, sequence name (%N) and the conjecture in COMMENTS (%C)",
+        "path": "README.md",
+        "prior_credit": "Chai Wah Wu is the author of the OEIS A249621 entry that poses the terminal-digit conjecture. The Trureturing blueprint records the Lean proof as Theorem 1.2.",
+        "revision": "b8a518dc399bc4d96bb424ff14a4a85d3c39b734",
+        "sha256": "c17cd9edc69e6370eb180c56fc7b76ff78a9c32a5f48e24b7a161e82657e91f0"
+      },
+      "state": "preparing",
+      "target_digest": "ab55ea3cb8dd6d13a6bec4736b8e0c6f86867e07ad5ed67733db6e3a18776fe8"
+    }
+  }
 }
