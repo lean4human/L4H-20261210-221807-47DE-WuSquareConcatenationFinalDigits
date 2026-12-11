@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is not a member because the usual decimal concatenation 1025 lies strictly between the squares of thirty-two and thirty-three. Positive single-digit inputs remain in the domain.",
+      "clause": "positive-domain",
+      "conclusion": "Every input satisfying both antecedents must have one of the two suffixes, with arbitrary input size and digit count.",
+      "definitions": "The input is the number tested for membership, distinct from its square root and its index in the sequence.",
+      "dependencies": "Lean uses the built-in natural-number type. The domain is defined independently of any list of the terms of A249621.",
+      "hypotheses": "The frozen English text calls the input a positive integer, expressed in Lean by a natural-number input with a strict positivity guard.",
+      "nonvacuity": "The displayed source input 81390384100 is positive and has both required square witnesses.",
+      "quantifiers": "Wu's Comments quantify over all numbers in the sequence. Lean quantifies over natural numbers and uses positivity and membership as successive antecedents.",
+      "scope_and_credit": "This is the universal scope of the A249621 Comments credited to Chai Wah Wu.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An exact power of ten belongs to the longer expansion because the upper bound is strict. The one-digit range begins at one.",
+      "clause": "decimal-length",
+      "conclusion": "The digit count determines the exponent in the concatenation and thereby specifies the second membership condition.",
+      "definitions": "For a positive input the length of the base-ten digit list is the unique positive number satisfying the inclusive lower and strict upper powers-of-ten bounds.",
+      "dependencies": "The expression uses Mathlib natural-number digits in base ten and list length. The order of the digits is immaterial to length.",
+      "hypotheses": "The standard digit representation expresses the no-leading-zeros condition of the frozen assumptions. Positivity comes from the outer guard.",
+      "nonvacuity": "The source member 81390384100 has eleven decimal digits, so prefixing one and appending two digits puts the one in the position for ten to the thirteenth power.",
+      "quantifiers": "Each positive input determines its own digit count. Lean computes it as the length of the digit list.",
+      "scope_and_credit": "The source sequence name specifies base ten. The frozen manuscript makes the standard digit count explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The outer positivity guard excludes a zero root because its square would be zero. Zero is outside the source membership rule as well.",
+      "clause": "original-square",
+      "conclusion": "The remainder disjunction concerns the original square, the same number whose squareness this conjunct expresses.",
+      "definitions": "An input is a perfect square when it equals the square of a natural number. Taking the absolute value converts an integer witness into a natural one.",
+      "dependencies": "The existential equality uses natural numbers and exponent two. This conjunct uses no external membership predicate.",
+      "hypotheses": "The first conjunct expresses that the original input itself is square. The second conjunct supplies the separate condition on its concatenation.",
+      "nonvacuity": "The A249621 example supplies 285290 as a square witness for 81390384100.",
+      "quantifiers": "The first existential quantifies over a natural square root for the current input.",
+      "scope_and_credit": "The first conjunct comes directly from Wu's sequence name. The Formula field cites the square-root parameterization of the same members.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shift has the same interpretation for a one-digit input and for a longer input containing internal or trailing zeros.",
+      "clause": "concatenated-square",
+      "conclusion": "The second equality is part of the antecedent. The suffix obligation applies to the original input.",
+      "definitions": "The prefix one contributes ten raised to the digit count plus two. The shifted original contributes one hundred times the input. The suffix contributes twenty-five.",
+      "dependencies": "Natural powers, multiplication, addition and Mathlib digit-list length implement the concatenation numerically.",
+      "hypotheses": "Membership requires both square equalities. The square roots are separate witnesses with no additional relation prescribed.",
+      "nonvacuity": "The A249621 example gives 4258995 as the square root of 18139038410025, the concatenation for the same original member.",
+      "quantifiers": "For each input the second existential asks for a natural square root of the entire concatenation.",
+      "scope_and_credit": "Both affixes are specified in Wu's sequence name. The fixed Blueprint's membership definition uses the same formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two-position suffix convention is captured by remainder even at the lower end of the positive domain.",
+      "clause": "terminal-digits",
+      "conclusion": "The Lean disjunction of remainder zero and remainder fifty-six expresses the same necessary condition as Wu's Comments.",
+      "definitions": "A two-place decimal ending is represented by its remainder upon division by one hundred. Remainder zero represents the digits zero zero.",
+      "dependencies": "Natural-number remainder, equality and disjunction suffice for the conclusion. The fixed theorem proves the same direction with the same remainders.",
+      "hypotheses": "The conclusion uses exactly the stated positivity and the two square conditions, for any digit length.",
+      "nonvacuity": "The source example 81390384100 ends in zero zero. The listed member 35835016467147821056 ends in five six.",
+      "quantifiers": "The disjunction holds for every input satisfying the positivity and membership antecedents.",
+      "scope_and_credit": "Chai Wah Wu is credited for the two endings conjecture in the Comments. The separate registered Lean proof is credited to Trureturing.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8ed6802d51b9cf7fa9a23bf3c2471c1c30aefa07d19e350533640b95a0f37ced",
+  "repository": "lean4human/L4H-20261210-221807-47DE-WuSquareConcatenationFinalDigits",
+  "reviewer_operation": "site-review-qYAqlpWE6n9OsZ6H9ac_teoWnpe6eYDreIc2VxuoXY0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A249621 sequence name and its Comments supply the full question. The frozen manuscript gives the ordinary digit convention, both square conditions, and the same suffix alternative with its remainder interpretation. The Formula field records the square-root parameterization, and the Example supplies witnesses. The fixed Blueprint gives membership as Definition 1.1 and resolves Wu's conjecture as Theorem 1.2. The checked A249621 entry and the Blueprint contain no independently posed subquestion of this conjecture.",
+  "source_digest": "c17cd9edc69e6370eb180c56fc7b76ff78a9c32a5f48e24b7a161e82657e91f0",
+  "target_id": "proposition"
+}
